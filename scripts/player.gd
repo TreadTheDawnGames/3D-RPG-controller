@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends CharacterBody3D
 class_name Player
 
 @export var max_stamina : int = 15
@@ -13,17 +13,22 @@ class_name Player
 	set(value):
 		attack_combo_index = wrap(value, 0, MAX_COMBO)
 
-#@onready var punch_box_shape: CollisionShape2D = $Punch/PunchBoxd
+#@onready var punch_box_shape: CollisionShape3D = $Punch/PunchBoxd
 @onready var health: HealthComponent = %HealthComponent
 @onready var animator: AnimationPlayer = %Animator
-@onready var sprite: Sprite2D = %Sprite2D
+@onready var model: MeshInstance3D = %Sprite3D
 @onready var stamina_reset: Timer = %StaminaReset
 @onready var stamina_bar: ProgressBar = %ProgressBar
-@onready var hurtbox_shape: CollisionShape2D = %PunchBoxShape
+@onready var hurtbox_shape: CollisionShape3D = %PunchBoxShape
 @onready var faint_time: Timer = %FaintTime
-@onready var hitbox: HitBoxComponent2D = %HitBoxComponent2D
+@onready var hitbox: HitBoxComponent3D = %HitBoxComponent3D
+@onready var near_area: Area3D = %NearArea
+@onready var camera: FollowCamera = %Camera3D
+
+#Debug Labels
 @onready var parry_frames_debug: Label = %ParryFramesDebug
-@onready var near_area: Area2D = %NearArea
+@onready var velocity_debug: Label = %VelocityDebug
+@onready var facing_debug: Label = %FacingDebug
 
 
 @export var CLASS_STATE_AIR  : Script
@@ -115,6 +120,8 @@ func _ready():
 	hitbox.Hit.connect(handle_damage)
 
 func _physics_process(delta : float) -> void:
+	if Input.is_action_just_pressed("CameraReset"):
+		camera.reset(model)
 	state_machine.physics_process(delta)
 	var cur_state : StateAbstract = state_machine._current_state
 
@@ -152,28 +159,44 @@ func increase_attack_combo_index():
 func get_attack_combo_index() -> int:
 	return attack_combo_index
 
-func handle_movement(multiplier : float = 1.0, transition_to_idle : bool = true, flip_sprite : bool = true):
-	var direction = handle_facing(flip_sprite)
+func handle_movement(delta : float, multiplier : float = 1.0, transition_to_idle : bool = true, flip_sprite : bool = true):
+	
+	var direction : Vector3 = handle_facing(flip_sprite, delta)
 	if direction:
-		velocity.x = direction * SPEED * multiplier
+		velocity.x = direction.x * SPEED * multiplier
+		velocity.z = direction.z * SPEED * multiplier
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED * multiplier)
+		velocity.x = move_toward(velocity.x, 0, 2)
+		velocity.z = move_toward(velocity.z, 0, 2)
 		if transition_to_idle:
 			state_machine._current_state.transition_to(state_idle)
+	#move_and_collide(velocity)
 	move_and_slide()
+	velocity_debug.text = "Speed: " + str(velocity.length())
+	facing_debug.text = "Facing: " + str(Utils.get_direction_name(model))
 
-func handle_facing(flip_sprite : bool) -> float:
-	var direction = Input.get_axis("Left", "Right")
-	if abs(direction) > 0 and flip_sprite:
-		set_facing(direction)
+func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
+	var input_direction : Vector2 = Input.get_vector("Left",  "Right", "Forward", "Backward")
+	var move_direction : Vector3 = (camera.transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
+	#model.rotation.x = direction.x
+	if abs(move_direction.length()) > 0 and not Input.is_action_pressed("CameraReset"):
+		model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) -90
+		#var target_position = move_direction.normalized().rotated(Vector3.UP,deg_to_rad(-90))
+		#var new_transform = model.transform.looking_at(target_position, Vector3.UP)
+		#model.transform  = model.transform.interpolate_with(new_transform, 5 * delta)		#model.look_at(global_position + direction, Vector3.UP);
 
-	return direction
+	#model.rotation.y = direction.z
+		#set_facing(direction)
+
+	return move_direction / 2.0 if Input.is_action_pressed("CameraReset") else move_direction
 
 func set_facing(direction : float):
-	sprite.scale.x = sign(direction)
+	#sprite.scale.x = sign(direction)
+	pass
 
 func get_facing() -> int:
-	return sign(sprite.scale.x)
+	return 0
+	#return sign(sprite.scale.x)
 
 func _handle_stamina(amount : int):
 	stamina += amount
@@ -190,17 +213,17 @@ func _handle_stamina(amount : int):
 func _reset_stamina():
 	stamina = 0
 
-func handle_damage(area : Area2D):
+func handle_damage(area : Area3D):
 	#velocity += (((global_position - area.global_position).normalized() * 200 + (Vector2.UP * 20)) )
 	state_machine._current_state.handle_damaged(area)
 
 	#transition_to(player.state_damaged)
 	pass
 
-func get_near_bodies() -> Array[Node2D]:
+func get_near_bodies() -> Array[Node3D]:
 	return near_area.get_overlapping_bodies()
 	
-func get_near_areas() -> Array[Area2D]:
+func get_near_areas() -> Array[Area3D]:
 	return near_area.get_overlapping_areas()
 	
 func current_state() -> StateAbstract:
@@ -208,3 +231,6 @@ func current_state() -> StateAbstract:
 
 func current_state_name() -> String:
 	return state_machine._current_state.get_name()
+
+static func is_movement_input_active():
+	return Input.get_axis("Forward", "Backward") or Input.get_axis("Left", "Right")

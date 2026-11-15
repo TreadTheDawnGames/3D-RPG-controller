@@ -1,6 +1,6 @@
 extends StateAbstract
 
-var player : CharacterBody2D
+var player : CharacterBody3D
 
 # se ejecuta cuando se entra al estado
 func _enter() -> void:

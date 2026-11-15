@@ -77,8 +77,8 @@ func _physics_process(delta : float) -> void:
 # es llamada desde la logica del stage machine
 # _integrate_forces(state)
 
-# para godot v3 state es del tipo Physics2DDirectBodyState
-# para godot v4 state es del tipo PhysicsDirectBodyState2D
+# para godot v3 state es del tipo Physics3DDirectBodyState
+# para godot v4 state es del tipo PhysicsDirectBodyState3D
 # para evitar problemas entre versiones se cambia a Object
 func _integrate_forces(state: Object) -> void:
 	pass

@@ -26,5 +26,5 @@ func _physics_process(delta : float) -> void:
 	player.move_and_slide()
 	pass
 
-func handle_damaged(area : Area2D):
+func handle_damaged(area : Area3D):
 	pass

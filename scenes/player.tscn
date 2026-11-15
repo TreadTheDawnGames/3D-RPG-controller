@@ -5,10 +5,7 @@
 [ext_resource type="Script" uid="uid://n1o7wpkkmd16" path="res://scripts/states/player/air.gd" id="2_qfm1y"]
 [ext_resource type="Script" uid="uid://cwx55d8vukqx5" path="res://addons/Components/health_component.gd" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://1yufuue1uhdd" path="res://scripts/states/player/attack_air.gd" id="3_fulsm"]
-[ext_resource type="Texture2D" uid="uid://bk1ceqru5i7om" path="res://assets/Player/FullPlayer-M_acrophage.png" id="3_tuyoq"]
 [ext_resource type="Script" uid="uid://c76hoejmuucei" path="res://scripts/states/player/attack_ground.gd" id="4_4r5pv"]
-[ext_resource type="Script" uid="uid://cy05vofux3fiv" path="res://addons/Components/2D/hitbox_component_2d.gd" id="4_tuyoq"]
-[ext_resource type="Script" uid="uid://3m0hf6kuwcu0" path="res://addons/Components/2D/hurtbox_component_2d.gd" id="5_fjrip"]
 [ext_resource type="Script" uid="uid://hs8fab0iv48p" path="res://scripts/states/player/attack_ground_invincible.gd" id="5_l71n6"]
 [ext_resource type="Script" uid="uid://cguc71vbuc05x" path="res://scripts/states/player/fall.gd" id="6_i4ail"]
 [ext_resource type="Script" uid="uid://bax35hyc4jykn" path="res://scripts/states/player/dashAttack.gd" id="6_l71n6"]
@@ -24,13 +21,25 @@
 [ext_resource type="Script" uid="uid://cvdgxlg4uftep" path="res://scripts/states/player/parry.gd" id="16_l71n6"]
 [ext_resource type="Script" uid="uid://d17f3vcbi2qfp" path="res://scripts/states/player/damaged.gd" id="17_4ni07"]
 [ext_resource type="Script" uid="uid://tuyijlalb2y2" path="res://scripts/fps_counter.gd" id="19_4r5pv"]
+[ext_resource type="Script" uid="uid://nquepl1o6luh" path="res://addons/Components/3D/hurtbox_component_3d.gd" id="21_4ni07"]
+[ext_resource type="Script" uid="uid://ryq54jxxj62c" path="res://addons/Components/3D/hitbox_component_3d.gd" id="23_l71n6"]
+[ext_resource type="Script" uid="uid://cbss1kpuh5pu3" path="res://addons/advanced_third_person_camera/follow_camera.gd" id="24_l71n6"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ur7pv"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h6xhj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v6wgy"]
 radius = 3.0
+height = 6.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7muo2"]
+albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6ko1l"]
+[sub_resource type="BoxMesh" id="BoxMesh_6ko1l"]
+size = Vector3(0.5195923, 0.1932373, 0.8108673)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6ko1l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h6xhj"]
 
 [sub_resource type="Animation" id="Animation_oprun"]
 resource_name = "AirAttack0"
@@ -39,50 +48,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.053939383, 0.13484846),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 2), Vector2i(6, 2)]
+"values": [19.0, 8.246211]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.051487595, 0.21943523),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.051487595, 0.13484846),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(11, -4), Vector2(-2, 10)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.051487595, 0.21943523),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.053939383, 0.13484846),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [19.0, 8.246211]
+"values": [Vector2i(0, 2), Vector2i(6, 2)]
 }
 
 [sub_resource type="Animation" id="Animation_a8ls1"]
@@ -92,50 +101,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.051487595, 0.16181816),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 3), Vector2i(6, 3)]
+"values": [Vector2(3, -6), Vector2(-15, -13)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.051487595, 0.21207985),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.051487595, 0.16181816),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [20.0, 10.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.051487595, 0.21207985),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.051487595, 0.16181816),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(3, -6), Vector2(-15, -13)]
+"values": [Vector2i(0, 3), Vector2i(6, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_qfm1y"]
@@ -145,50 +154,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.039228644, 0.104201086),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 4), Vector2i(8, 4)]
+"values": [Vector2(15, -7), Vector2(4, 8)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.039228644, 0.16549584),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.039228644, 0.104201086),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [23.0, 10.049875]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.039228644, 0.16549584),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.039228644, 0.104201086),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(15, -7), Vector2(4, 8)]
+"values": [Vector2i(0, 4), Vector2i(8, 4)]
 }
 
 [sub_resource type="Animation" id="Animation_fulsm"]
@@ -198,50 +207,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.051487595, 0.16181816),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 3), Vector2i(6, 3)]
+"values": [Vector2(3, -6), Vector2(-15, -13)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.051487595, 0.21207985),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.051487595, 0.16181816),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [20.0, 10.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.051487595, 0.21207985),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.051487595, 0.16181816),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(3, -6), Vector2(-15, -13)]
+"values": [Vector2i(0, 3), Vector2i(6, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_fjrip"]
@@ -251,50 +260,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9),
+"times": PackedFloat32Array(0.115234144, 0.175303),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 11), Vector2i(13, 11)]
+"values": [22.022715, 11.045361]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.12013772, 0.18511017),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.11646003, 0.175303),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(14, -6), Vector2(-5, 9)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12013772, 0.18511017),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.115234144, 0.175303),
+"times": PackedFloat32Array(0, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [22.022715, 11.045361]
+"values": [Vector2i(0, 11), Vector2i(13, 11)]
 }
 
 [sub_resource type="Animation" id="Animation_qlg0r"]
@@ -304,50 +313,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(7, 0), Vector2(18, 0), Vector2(-9, -11), Vector2(13, 0)]
+"values": [Vector2i(0, 10), Vector2i(9, 10)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [3.0, 14.0, 6.0, 12.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:frame_coords")
+tracks/3/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.73333335),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2i(0, 10), Vector2i(9, 10)]
+"values": [Vector2(7, 0), Vector2(18, 0), Vector2(-9, -11), Vector2(13, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_smehm"]
@@ -357,50 +366,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.045358118),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2i(0, 9), Vector2i(7, 9)]
+"values": [Vector2(11, -4)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.038002748, 0.11033056),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.038002748),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [19.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.038002748, 0.11033056),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.045358118),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(11, -4)]
+"values": [Vector2i(0, 9), Vector2i(7, 9)]
 }
 
 [sub_resource type="Animation" id="Animation_4r5pv"]
@@ -410,50 +419,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(7, 0), Vector2(18, 0), Vector2(-9, -11), Vector2(13, 0)]
+"values": [Vector2i(0, 10), Vector2i(9, 10)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [3.0, 14.0, 6.0, 12.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:frame_coords")
+tracks/3/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.73333335),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.14, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2i(0, 10), Vector2i(9, 10)]
+"values": [Vector2(7, 0), Vector2(18, 0), Vector2(-9, -11), Vector2(13, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_f1ej7"]
@@ -463,50 +472,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.15936637),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2i(0, 14), Vector2i(14, 14)]
+"values": [12.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.15936637, 0.7159228),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [true, false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.15936637),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(22, -4)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15936637, 0.7159228),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, true]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
+tracks/3/path = NodePath("Sprite3D:frame_coords")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.15936637),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [12.0]
+"values": [Vector2i(0, 14), Vector2i(14, 14)]
 }
 
 [sub_resource type="Animation" id="Animation_a38lo"]
@@ -515,13 +524,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(1, 21)]
 }
 
@@ -531,13 +540,13 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(0, 8)]
 }
 
@@ -548,50 +557,50 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(18, 0), Vector2(-14, 0), Vector2(13, 0)]
+"values": [Vector2i(0, 10), Vector2i(4, 10)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.76666665),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [14.0, 6.0, 12.0]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:frame_coords")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2i(0, 10), Vector2i(4, 10)]
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(18, 0), Vector2(-14, 0), Vector2(13, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_i4ail"]
@@ -601,7 +610,7 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -630,7 +639,7 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -647,13 +656,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(1, 13)]
 }
 
@@ -663,13 +672,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(0, 12)]
 }
 
@@ -680,13 +689,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(0, 13)]
 }
 
@@ -697,13 +706,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(1, 20)]
 }
 
@@ -711,51 +720,51 @@ tracks/0/keys = {
 resource_name = "PunchAirRight"
 length = 0.17
 step = 0.0333333
-tracks/0/type = "value"
+tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
+tracks/0/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-14, -0.085, 0, 0.085, 0, 0, -0.025000002, -2.5, 0.025000002, 2.5, 16, -0.028333334, -5, 0, 0),
+"times": PackedFloat32Array(0, 0.083333336, 0.17)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(13, -0.085, 0, 0.085, 0, 25, -0.025000002, 0.083333336, 0.025000002, -0.083333336, 14, -0.028333334, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.1, 0.17)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.13333334, 0.16666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [3.0, 13.09, 3.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.17),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position:x")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0, 2),
-"points": PackedFloat32Array(13, -0.085, 0, 0.085, 0, 25, -0.025000002, 0.083333336, 0.025000002, -0.083333336, 14, -0.028333334, -0.16666667, 0, 0),
-"times": PackedFloat32Array(0, 0.1, 0.17)
-}
-tracks/3/type = "bezier"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position:y")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 0, 2),
-"points": PackedFloat32Array(-14, -0.085, 0, 0.085, 0, 0, -0.025000002, -2.5, 0.025000002, 2.5, 16, -0.028333334, -5, 0, 0),
-"times": PackedFloat32Array(0, 0.083333336, 0.17)
 }
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
@@ -763,72 +772,72 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(7, 0)]
+"values": [Vector2i(0, 15)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:disabled")
+tracks/1/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"update": 0,
+"values": [3.0]
 }
 tracks/2/type = "bezier"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position:x")
+tracks/2/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-13, -0.15, 0, 0.15, 0),
+"points": PackedFloat32Array(-14, -0.15, 0, 0.15, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:position:y")
+tracks/3/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-14, -0.15, 0, 0.15, 0),
+"points": PackedFloat32Array(-13, -0.15, 0, 0.15, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D/HurtBoxComponent2D/PunchBoxShape:shape:radius")
+tracks/4/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [3.0]
+"values": [true]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:frame_coords")
+tracks/5/path = NodePath("Sprite3D/HurtBoxComponent3D/PunchBoxShape:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2i(0, 15)]
+"update": 0,
+"values": [Vector2(7, 0)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -851,7 +860,7 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -868,13 +877,13 @@ step = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/path = NodePath("Sprite3D:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
+"update": 0,
 "values": [Vector2i(0, 21), Vector2i(1, 21)]
 }
 
@@ -904,13 +913,15 @@ _data = {
 &"Walk-Block": SubResource("Animation_l71n6")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6ko1l"]
-radius = 21.023796
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7muo2"]
+radius = 0.6
+height = 2.1
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1023344931]
+[node name="CharacterBody2D" type="CharacterBody3D" unique_id=1927235464]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_fjrip")
+SPEED = 10.0
 DASH_SPEED = 2500
 CLASS_STATE_AIR = ExtResource("2_qfm1y")
 CLASS_STATE_ATTACK_AIR = ExtResource("3_fulsm")
@@ -931,7 +942,6 @@ CLASS_STATE_PARRY = ExtResource("16_l71n6")
 CLASS_STATE_DAMAGED = ExtResource("17_4ni07")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=2023636672]
-visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -950,6 +960,14 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Parry Frames:   "
 
+[node name="VelocityDebug" type="Label" parent="HBoxContainer" unique_id=1191923204]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FacingDebug" type="Label" parent="HBoxContainer" unique_id=1647253951]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="StateMachine" type="Node" parent="." unique_id=665437391]
 unique_name_in_owner = true
 script = ExtResource("6_tuyoq")
@@ -959,41 +977,45 @@ unique_name_in_owner = true
 script = ExtResource("2_qlg0r")
 metadata/_custom_type_script = "uid://cwx55d8vukqx5"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=231521176]
+[node name="Sprite3D" type="MeshInstance3D" parent="." unique_id=1285982945]
 unique_name_in_owner = true
-position = Vector2(0, -9)
-texture = ExtResource("3_tuyoq")
-hframes = 15
-vframes = 23
-frame = 225
+transform = Transform3D(0.99939585, 0, -0.034758065, 0, 1, 0, 0.034758065, 0, 0.99939585, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_h6xhj")
 
-[node name="HurtBoxComponent2D" type="Area2D" parent="Sprite2D" unique_id=656014914]
-position = Vector2(0, 9)
+[node name="HurtBoxComponent3D" type="Area3D" parent="Sprite3D" unique_id=1551621944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
 collision_layer = 4
 collision_mask = 4
-script = ExtResource("5_fjrip")
+script = ExtResource("21_4ni07")
 damage = 1
-metadata/_custom_type_script = "uid://3m0hf6kuwcu0"
+metadata/_custom_type_script = "uid://nquepl1o6luh"
 
-[node name="PunchBoxShape" type="CollisionShape2D" parent="Sprite2D/HurtBoxComponent2D" unique_id=555768260]
+[node name="PunchBoxShape" type="CollisionShape3D" parent="Sprite3D/HurtBoxComponent3D" unique_id=1736098704]
 unique_name_in_owner = true
-position = Vector2(-13, -14)
-shape = SubResource("CircleShape2D_ur7pv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+shape = SubResource("CapsuleShape3D_v6wgy")
 disabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1234051675]
-shape = SubResource("CapsuleShape2D_g2els")
+[node name="Eyes" type="MeshInstance3D" parent="Sprite3D" unique_id=709207863]
+unique_name_in_owner = true
+transform = Transform3D(-4.4703484e-08, 0, -1, 0, 1, 0, 1, 0, -4.4703484e-08, 0, 0.5, -0.25)
+material_override = SubResource("StandardMaterial3D_7muo2")
+mesh = SubResource("BoxMesh_6ko1l")
+skeleton = NodePath("../..")
 
-[node name="HitBoxComponent2D" type="Area2D" parent="." unique_id=918911047 node_paths=PackedStringArray("health_component")]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1709164770]
+shape = SubResource("CapsuleShape3D_6ko1l")
+
+[node name="HitBoxComponent3D" type="Area3D" parent="." unique_id=1823866876 node_paths=PackedStringArray("health_component")]
 unique_name_in_owner = true
 collision_layer = 6
 collision_mask = 2
-script = ExtResource("4_tuyoq")
+script = ExtResource("23_l71n6")
 health_component = NodePath("../HealthComponent")
-metadata/_custom_type_script = "uid://cy05vofux3fiv"
+metadata/_custom_type_script = "uid://ryq54jxxj62c"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxComponent2D" unique_id=354996054]
-shape = SubResource("CapsuleShape2D_6ko1l")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxComponent3D" unique_id=1988807933]
+shape = SubResource("CapsuleShape3D_h6xhj")
 
 [node name="Animator" type="AnimationPlayer" parent="." unique_id=1715094306]
 unique_name_in_owner = true
@@ -1029,9 +1051,26 @@ unique_name_in_owner = true
 wait_time = 2.0
 one_shot = true
 
-[node name="NearArea" type="Area2D" parent="." unique_id=567127491]
+[node name="NearArea" type="Area3D" parent="." unique_id=1472509260]
 unique_name_in_owner = true
 collision_mask = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NearArea" unique_id=2077027542]
-shape = SubResource("CircleShape2D_6ko1l")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NearArea" unique_id=46695402]
+shape = SubResource("CapsuleShape3D_7muo2")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=224731396 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.8201943, 0.572085, 0, -0.572085, 0.8201943, 0, 3.0169005, 4.325309)
+script = ExtResource("24_l71n6")
+target = NodePath("..")
+follow_damping = 10.0
+rotation_damping = 20.0
+vertical_axis = 0.5800000000000001
+top_radius = 1.0
+middle_height = 4.0
+middle_radius = 6.0
+bottom_height = -0.5
+bottom_radius = 0.94
+do_return = false
+use_mouse = false
+show_debug = true

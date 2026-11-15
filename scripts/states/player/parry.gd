@@ -7,7 +7,7 @@ func _enter():
 	player.animator.play("Parry")
 	var nearest_dummy : Dummy = null
 	var dist_to_nearest : float = INF
-	for body : Node2D in player.get_near_bodies():
+	for body : Node3D in player.get_near_bodies():
 		if body is Destructable:
 			if body is Dummy:
 				if abs(body.global_position.x - player.global_position.x) < dist_to_nearest:
@@ -31,7 +31,7 @@ func _exit():
 func _set_name() -> void:
 	_state_name = "Parry"
 
-func handle_damaged(_area : Area2D):
+func handle_damaged(_area : Area3D):
 	return
 
 #func _physics_process(delta : float) -> void:

@@ -4,5 +4,5 @@ extends GroundAttack_PlayerState
 func _set_name() -> void:
 	self._state_name = "AttackGroundInvincible"
 
-func handle_damaged(_area : Area2D):
+func handle_damaged(_area : Area3D):
 	return

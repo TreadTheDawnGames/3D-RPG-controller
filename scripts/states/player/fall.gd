@@ -23,4 +23,4 @@ func _physics_process(delta : float) -> void:
 		transition_to(player.state_dodge)
 	player.handle_gravity(delta)
 	
-	self.player.handle_movement(1.0, false)
+	self.player.handle_movement(delta, 1.0, false)

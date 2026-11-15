@@ -25,15 +25,14 @@ func _physics_process(_delta : float) -> void:
 		self.transition_to(self.player.state_air)
 		return
 
-	if Input.get_axis("Left", "Right"):
+	if Player.is_movement_input_active():
 		if Input.is_action_pressed("Block"):
 			transition_to(player.state_walk_block)
 		else:
 			self.transition_to(self.player.state_walk)
 		return
 
-	if Input.is_action_just_pressed("Jump") and \
-			self.player.is_on_floor():
+	if Input.is_action_just_pressed("Jump") and player.is_on_floor():
 		self.transition_to(self.player.state_jump)
 	
 	if Input.is_action_just_pressed("Attack"):
@@ -45,6 +44,7 @@ func _physics_process(_delta : float) -> void:
 	
 	if Input.is_action_pressed("Block"):
 		transition_to(player.state_block)
-		
+	
+	player.handle_movement(_delta)
 	#player.move_and_slide()
 	#vel_buffer = player.velocity

@@ -39,9 +39,9 @@ func _physics_process(delta : float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		transition_to(player.state_jump)
 
-func handle_damaged(area : Area2D):
+func handle_damaged(area : Area3D):
 	if player.curr_parry_frames > 0:
-		vel_buffer = Vector2.ZERO
+		vel_buffer = Vector3.ZERO
 		transition_to(player.state_parry)
 	else:
 		vel_buffer = (player.global_position - area.global_position).normalized() * 200

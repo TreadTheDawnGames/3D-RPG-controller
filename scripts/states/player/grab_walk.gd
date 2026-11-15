@@ -38,7 +38,7 @@ func _process(delta : float) -> void:
 # called from the state machine logic
 # _physics_process(delta : float)
 func _physics_process(delta : float) -> void:
-	var velocity : Vector2 = player.velocity
+	var velocity : Vector3 = player.velocity
 
 		 #Handle jump.
 	if Input.is_action_just_pressed("Jump") and player.is_on_floor():
@@ -71,8 +71,8 @@ func _physics_process(delta : float) -> void:
 # called from the state machine logic
 # _integrate_forces(state)
 
-# in Godot v3, state is of type Physics2DDirectBodyState
-# in Godot v4, state is of type PhysicsDirectBodyState2D
+# in Godot v3, state is of type Physics3DDirectBodyState
+# in Godot v4, state is of type PhysicsDirectBodyState3D
 # to avoid problems between versions, it is changed to Object
 func _integrate_forces(state: Object) -> void:
 	pass

@@ -48,7 +48,7 @@ func _physics_process(delta : float) -> void:
 		transition_to(player.state_attack_air)
 	
 	
-	self.player.handle_movement(1.0, false)
+	self.player.handle_movement(delta, 1.0, false)
 
 	if player.is_on_floor():
 		transition_to(player.state_idle)
@@ -63,8 +63,8 @@ func _physics_process(delta : float) -> void:
 # called from the state machine logic
 # _integrate_forces(state)
 
-# in Godot v3, state is of type Physics2DDirectBodyState
-# in Godot v4, state is of type PhysicsDirectBodyState2D
+# in Godot v3, state is of type Physics3DDirectBodyState
+# in Godot v4, state is of type PhysicsDirectBodyState3D
 # to avoid problems between versions, it is changed to Object
 func _integrate_forces(state: Object) -> void:
 	pass

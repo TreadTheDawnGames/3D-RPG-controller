@@ -18,7 +18,7 @@ Transitions:
 - FALL  -> IDLE  : When landing
 """
 
-extends CharacterBody2D
+extends CharacterBody3D
 
 @export var GRAVITY   = 980.0       # (aceleración) pixel / segundos al cuadrado
 @export var RUN_SPEED = 300.0       # (velocidad)   pixel / segundos
@@ -31,7 +31,7 @@ extends CharacterBody2D
 @export var CLASS_STATE_FALL : Script
 
 @onready var label_state : Label = $LabelState
-@onready var collision_shape : CollisionShape2D = $CollisionShape2D
+@onready var collision_shape : CollisionShape3D = $CollisionShape3D
 @onready var direction_debug : ColorRect = $DirectionDebug
 
 var state_idle : StateAbstract

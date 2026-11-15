@@ -6,11 +6,11 @@
 extends Destructable
 class_name Dummy
 
-@onready var shape: CollisionShape2D = $HurtBoxComponent2D/CollisionShape2D
+@onready var shape: CollisionShape3D = $HurtBoxComponent3D/CollisionShape3D
 @onready var repeat_attack_timer: Timer = $RepeatAttack
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sprite_3D: Sprite3D = $Sprite3D
 @onready var label: Label = $Label
-@onready var body_area: Area2D = %BodyArea
+@onready var body_area: Area3D = %BodyArea
 
 func _ready() -> void:
 	super._ready()
@@ -24,25 +24,25 @@ func _ready() -> void:
 	body_area.body_entered.connect(player_overlapped)
 	pass
 
-func player_overlapped(body : Node2D):
+func player_overlapped(body : Node3D):
 	if body is Player:
 		attack()
 	pass
 
 func timeout():
 	var tween : Tween = create_tween()
-	tween.tween_property(sprite_2d, "modulate", Color.GREEN, 0)
-	tween.tween_property(sprite_2d, "modulate", Color.GREEN, 0.25)
+	tween.tween_property(sprite_3D, "modulate", Color.GREEN, 0)
+	tween.tween_property(sprite_3D, "modulate", Color.GREEN, 0.25)
 	attack(tween)
 	pass
 
 func attack(tween : Tween = create_tween()):
-	tween.tween_property(sprite_2d, "modulate", Color.RED, 0)
+	tween.tween_property(sprite_3D, "modulate", Color.RED, 0)
 	tween.tween_property(shape, "disabled", false, 0)
 	tween.tween_property(shape, "disabled", false, 0.2)
 	tween.tween_property(shape, "disabled", true, 0)
 	
-	tween.tween_property(sprite_2d, "modulate", Color.WHITE, 0)
+	tween.tween_property(sprite_3D, "modulate", Color.WHITE, 0)
 	
 	pass
 

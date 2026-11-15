@@ -23,7 +23,7 @@ func _enter() -> void:
 	#player.attack_combo = wrap(player.attack_combo + 1, 0,4)
 	#player.stamina_reset.start()
 	
-	player.velocity.x = 1000 * sign(player.sprite.scale.x)
+	#player.velocity.x = 1000 * sign(player.sprite.scale.x)
 	
 	await player.animator.animation_finished #player.stamina_reset.timeout
 
@@ -55,7 +55,7 @@ func _physics_process(delta : float) -> void:
 		exited = true
 		transition_to(player.state_attack_ground)
 
-	player.handle_facing(true)
+	player.handle_facing(true, delta)
 	
 	if Input.is_action_just_pressed("Jump"):
 		transition_to(player.state_jump)

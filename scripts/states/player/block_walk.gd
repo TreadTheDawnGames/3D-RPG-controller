@@ -31,6 +31,6 @@ func _physics_process(delta : float) -> void:
 		
 	player.handle_gravity(delta)
 
-	player.handle_movement(0.125, false, false)
+	player.handle_movement(delta, 0.125, false, false)
 	if player.curr_parry_frames > 0:
 		player.curr_parry_frames -= 1

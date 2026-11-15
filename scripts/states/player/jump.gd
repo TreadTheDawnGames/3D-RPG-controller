@@ -15,6 +15,7 @@ func _enter() -> void:
 	super._enter()
 	player.animator.play("Jump")
 	player.velocity.y += player.JUMP_VELOCITY
+	print("player velocity: " + str(player.velocity))
 	transition_to(player.state_air)
 	#player._handle_stamina(1)
 	pass

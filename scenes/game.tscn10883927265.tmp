@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cq07uhn265g1t"]
+
+[ext_resource type="Script" uid="uid://cbss1kpuh5pu3" path="res://addons/advanced_third_person_camera/follow_camera.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://b1giyvfn7u6gh" path="res://scenes/player.tscn" id="2_yqjtg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ko1l"]
+size = Vector3(16.681091, 0.22265625, 17.652588)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ko1l"]
+size = Vector3(16.681091, 0.22265625, 17.652588)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwrxv"]
+albedo_color = Color(0, 0.4862745, 0, 1)
+
+[node name="Game" type="Node3D" unique_id=1411216061]
+
+[node name="Player" parent="." unique_id=1023344931 instance=ExtResource("2_yqjtg")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.3277225, 0)
+JUMP_VELOCITY = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1557024102 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 1.1062973e-09, -3.0908616e-08, 2.9802322e-08, 0.7071067, 0.7071068, 4.371139e-08, -0.7071068, 0.7071067, -1.1368684e-13, 7.000002, 7.000001)
+script = ExtResource("1_yqjtg")
+target = NodePath("..")
+follow_damping = 10.0
+rotation_damping = 20.0
+top_height = 10.0
+top_radius = 0.0
+middle_height = 7.0
+bottom_height = -0.515
+bottom_radius = 0.94
+do_return = false
+use_mouse = false
+show_debug = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2134524937]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=375417063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56435823, -0.38867188, 0.097605705)
+shape = SubResource("BoxShape3D_6ko1l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1406155438]
+mesh = SubResource("BoxMesh_6ko1l")
+surface_material_override/0 = SubResource("StandardMaterial3D_uwrxv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=8154817]
+transform = Transform3D(1, 0, 0, 0, 0.6069849, 0.7947133, 0, -0.7947133, 0.6069849, 0, 6.969913, 0)

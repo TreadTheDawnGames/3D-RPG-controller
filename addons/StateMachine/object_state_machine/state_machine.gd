@@ -144,8 +144,8 @@ func physics_process(delta : float) -> void:
 # metodo publico, pensado para que se utilice en el metodo
 # _integrate_forces(state)
 
-# para godot v3 state es del tipo Physics2DDirectBodyState
-# para godot v4 state es del tipo PhysicsDirectBodyState2D
+# para godot v3 state es del tipo Physics3DDirectBodyState
+# para godot v4 state es del tipo PhysicsDirectBodyState3D
 # para evitar problemas entre versiones se cambia a Object
 func integrate_forces(state: Object) -> void:
 	if not (

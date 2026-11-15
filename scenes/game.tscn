@@ -1,29 +1,40 @@
 [gd_scene format=3 uid="uid://cq07uhn265g1t"]
 
-[ext_resource type="Script" uid="uid://b8weuut8jsk7i" path="res://scenes/game_root.gd" id="1_uwrxv"]
-[ext_resource type="Script" uid="uid://c5gggsyg0ir1i" path="res://addons/smartcamera2D/SmartCamera2D.gd" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://b1giyvfn7u6gh" path="res://scenes/player.tscn" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://dch8dyylb7526" path="res://addons/MetroidvaniaSystem/Template/Nodes/Minimap.tscn" id="3_lnu2h"]
 
-[node name="Game" type="Node2D" unique_id=1395151694]
-script = ExtResource("1_uwrxv")
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ko1l"]
+size = Vector3(150, 0.2, 150)
 
-[node name="SmartCamera2D" type="Camera2D" parent="." unique_id=2063301813]
-position = Vector2(577, 324)
-script = ExtResource("2_lbhrr")
-default_zoom = Vector2(1.5, 1.5)
-target_mode = 1
-target = NodePath("../Player")
-metadata/_custom_type_script = "uid://c5gggsyg0ir1i"
+[sub_resource type="BoxMesh" id="BoxMesh_6ko1l"]
+size = Vector3(150, 0.2, 150)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yqjtg"]
+frequency = 1.0
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uwrxv"]
+noise = SubResource("FastNoiseLite_yqjtg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwrxv"]
+albedo_color = Color(0, 0.4862745, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_uwrxv")
+
+[node name="Game" type="Node3D" unique_id=1411216061]
 
 [node name="Player" parent="." unique_id=1023344931 instance=ExtResource("2_yqjtg")]
 unique_name_in_owner = true
-position = Vector2(458, 329)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3277225, 0)
+JUMP_VELOCITY = 5.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=623007384]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2134524937]
 
-[node name="Minimap" parent="CanvasLayer" unique_id=191844003 instance=ExtResource("3_lnu2h")]
-offset_left = 1001.0
-offset_top = 6.0
-offset_right = 1145.0
-offset_bottom = 102.0
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=375417063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5585203, 0)
+shape = SubResource("BoxShape3D_6ko1l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1406155438]
+mesh = SubResource("BoxMesh_6ko1l")
+surface_material_override/0 = SubResource("StandardMaterial3D_uwrxv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=8154817]
+transform = Transform3D(1, 0, 0, 0, 0.6069849, 0.7947133, 0, -0.7947133, 0.6069849, 0, 6.969913, 0)
