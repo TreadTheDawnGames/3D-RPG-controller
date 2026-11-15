@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bagk27gcgiiyu"]
+
+[ext_resource type="Script" uid="uid://j5goc8vthx45" path="res://scripts/globals/debug_actions.gd" id="1_n6gcw"]
+
+[node name="DebugActions" type="Node" unique_id=1586110192]
+script = ExtResource("1_n6gcw")

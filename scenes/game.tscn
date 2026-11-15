@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cq07uhn265g1t"]
+
+[ext_resource type="Script" uid="uid://b8weuut8jsk7i" path="res://scenes/game_root.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://c5gggsyg0ir1i" path="res://addons/smartcamera2D/SmartCamera2D.gd" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://b1giyvfn7u6gh" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dch8dyylb7526" path="res://addons/MetroidvaniaSystem/Template/Nodes/Minimap.tscn" id="3_lnu2h"]
+
+[node name="Game" type="Node2D" unique_id=1395151694]
+script = ExtResource("1_uwrxv")
+
+[node name="SmartCamera2D" type="Camera2D" parent="." unique_id=2063301813]
+position = Vector2(577, 324)
+script = ExtResource("2_lbhrr")
+default_zoom = Vector2(1.5, 1.5)
+target_mode = 1
+target = NodePath("../Player")
+metadata/_custom_type_script = "uid://c5gggsyg0ir1i"
+
+[node name="Player" parent="." unique_id=1023344931 instance=ExtResource("2_yqjtg")]
+unique_name_in_owner = true
+position = Vector2(458, 329)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=623007384]
+
+[node name="Minimap" parent="CanvasLayer" unique_id=191844003 instance=ExtResource("3_lnu2h")]
+offset_left = 1001.0
+offset_top = 6.0
+offset_right = 1145.0
+offset_bottom = 102.0
