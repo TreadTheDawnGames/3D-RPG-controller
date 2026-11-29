@@ -45,6 +45,6 @@ func _physics_process(_delta : float) -> void:
 	if Input.is_action_pressed("Block"):
 		transition_to(player.state_block)
 	
-	player.handle_movement(_delta)
+	player.handle_movement(_delta,1.0,false)
 	#player.move_and_slide()
 	#vel_buffer = player.velocity

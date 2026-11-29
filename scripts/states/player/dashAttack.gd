@@ -6,9 +6,9 @@ func _set_name() -> void:
 
 func _enter():
 	super._enter()
-
 	player.animator.play("DashAttack0")
 	player.increase_attack_combo_index()
+
 	#player._handle_stamina(1)
 	
 #func _exit():
@@ -20,6 +20,7 @@ func _physics_process(delta : float) -> void:
 	#if(Input.is_action_just_pressed("Attack")):
 		#transition_to(player.state_attack_ground)
 	vel_buffer.x = vel_buffer.x * 0.75
+	vel_buffer.z = vel_buffer.z * 0.75
 	
 	player.velocity = vel_buffer
 	player.handle_gravity(delta)

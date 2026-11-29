@@ -922,7 +922,7 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_fjrip")
 SPEED = 10.0
-DASH_SPEED = 2500
+DASH_MULTIPLIER = 125.0
 CLASS_STATE_AIR = ExtResource("2_qfm1y")
 CLASS_STATE_ATTACK_AIR = ExtResource("3_fulsm")
 CLASS_STATE_ATTACK_GROUND = ExtResource("4_4r5pv")
@@ -1060,13 +1060,13 @@ shape = SubResource("CapsuleShape3D_7muo2")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=224731396 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.8201943, 0.572085, 0, -0.572085, 0.8201943, 0, 3.0169005, 4.325309)
+transform = Transform3D(1, 0, 0, 0, 0.8320501, 0.55470043, 0, -0.55470043, 0.8320501, 0, 4.000001, 5.999999)
+top_level = true
 script = ExtResource("24_l71n6")
 target = NodePath("..")
 follow_damping = 10.0
 rotation_damping = 20.0
-vertical_axis = 0.5800000000000001
-top_radius = 1.0
+top_radius = 2.0
 middle_height = 4.0
 middle_radius = 6.0
 bottom_height = -0.5

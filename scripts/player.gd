@@ -5,7 +5,7 @@ class_name Player
 
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
-@export var DASH_SPEED = 500
+@export var DASH_MULTIPLIER = 1.5
 @export var PARRY_FRAMES = 12
 @export var curr_parry_frames = 0
 @export var MAX_COMBO : int = 4
@@ -120,6 +120,7 @@ func _ready():
 	hitbox.Hit.connect(handle_damage)
 
 func _physics_process(delta : float) -> void:
+	#print("model rotation: ", model.rotation)
 	if Input.is_action_just_pressed("CameraReset"):
 		camera.reset(model)
 	state_machine.physics_process(delta)
@@ -174,13 +175,16 @@ func handle_movement(delta : float, multiplier : float = 1.0, transition_to_idle
 	move_and_slide()
 	velocity_debug.text = "Speed: " + str(velocity.length())
 	facing_debug.text = "Facing: " + str(Utils.get_direction_name(model))
-
+	
 func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
 	var input_direction : Vector2 = Input.get_vector("Left",  "Right", "Forward", "Backward")
-	var move_direction : Vector3 = (camera.transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
+	var move_direction : Vector3 = (camera.transform.basis * Vector3(input_direction.x, 0, input_direction.y))
+	move_direction.y = 0
+	move_direction = move_direction.normalized()
+	
 	#model.rotation.x = direction.x
 	if abs(move_direction.length()) > 0 and not Input.is_action_pressed("CameraReset"):
-		model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) -90
+		model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) - 90
 		#var target_position = move_direction.normalized().rotated(Vector3.UP,deg_to_rad(-90))
 		#var new_transform = model.transform.looking_at(target_position, Vector3.UP)
 		#model.transform  = model.transform.interpolate_with(new_transform, 5 * delta)		#model.look_at(global_position + direction, Vector3.UP);
@@ -194,8 +198,10 @@ func set_facing(direction : float):
 	#sprite.scale.x = sign(direction)
 	pass
 
-func get_facing() -> int:
-	return 0
+func get_facing() -> Vector3:
+	var return_me : Vector3 = model.global_rotation_degrees
+	return_me.y = 0
+	return return_me
 	#return sign(sprite.scale.x)
 
 func _handle_stamina(amount : int):
