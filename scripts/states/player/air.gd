@@ -22,6 +22,8 @@ func _physics_process(delta : float) -> void:
 		transition_to(player.state_attack_air)
 	if Input.is_action_just_pressed("Dodge"):
 		transition_to(player.state_dodge)
+	if Input.is_action_just_pressed("Jump") and player.can_flap():
+		transition_to(player.state_flap)
 	if player.is_on_floor():
 		transition_to(player.state_idle)
 		

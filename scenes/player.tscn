@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://tkmk7c5xx6rb" path="res://scripts/states/player/grab_idle.gd" id="7_a38lo"]
 [ext_resource type="Script" uid="uid://clxr3lem2t0s5" path="res://scripts/states/player/faint.gd" id="7_fulsm"]
 [ext_resource type="Script" uid="uid://cd686tvqjeir4" path="res://scripts/states/player/grab_walk.gd" id="8_4ni07"]
+[ext_resource type="Script" uid="uid://c13soa2k02shy" path="res://scripts/states/player/flap.gd" id="9_ke2ow"]
 [ext_resource type="Script" uid="uid://dtflxy1ay1c38" path="res://scripts/states/player/grab_drop.gd" id="9_l71n6"]
 [ext_resource type="Script" uid="uid://cggfe4raf4pns" path="res://scripts/states/player/jump.gd" id="11_ke2ow"]
 [ext_resource type="Script" uid="uid://cl1m6jaa4b7vg" path="res://scripts/states/player/walk.gd" id="12_ujl30"]
@@ -923,6 +924,7 @@ collision_mask = 3
 script = ExtResource("1_fjrip")
 SPEED = 10.0
 DASH_MULTIPLIER = 125.0
+MAX_FLAPS = 2
 CLASS_STATE_AIR = ExtResource("2_qfm1y")
 CLASS_STATE_ATTACK_AIR = ExtResource("3_fulsm")
 CLASS_STATE_ATTACK_GROUND = ExtResource("4_4r5pv")
@@ -930,6 +932,7 @@ CLASS_STATE_ATTACK_GROUND_INVINCIBLE = ExtResource("5_l71n6")
 CLASS_STATE_ATTACK_DODGE = ExtResource("6_l71n6")
 CLASS_STATE_FALL = ExtResource("6_i4ail")
 CLASS_STATE_FAINT = ExtResource("7_fulsm")
+CLASS_STATE_FLAP = ExtResource("9_ke2ow")
 CLASS_STATE_GRAB_IDLE = ExtResource("7_a38lo")
 CLASS_STATE_GRAB_WALK = ExtResource("8_4ni07")
 CLASS_STATE_GRAB_DROP = ExtResource("9_l71n6")
@@ -955,6 +958,11 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
 
+[node name="StateDebug" type="Label" parent="HBoxContainer" unique_id=963800334]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Parry Frames:   "
+
 [node name="ParryFramesDebug" type="Label" parent="HBoxContainer" unique_id=1596576655]
 unique_name_in_owner = true
 layout_mode = 2
@@ -963,10 +971,17 @@ text = "Parry Frames:   "
 [node name="VelocityDebug" type="Label" parent="HBoxContainer" unique_id=1191923204]
 unique_name_in_owner = true
 layout_mode = 2
+text = "VeloDebug"
 
 [node name="FacingDebug" type="Label" parent="HBoxContainer" unique_id=1647253951]
 unique_name_in_owner = true
 layout_mode = 2
+text = "FacingDebug"
+
+[node name="FlapCounter" type="Label" parent="HBoxContainer" unique_id=433899992]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FlapCount"
 
 [node name="StateMachine" type="Node" parent="." unique_id=665437391]
 unique_name_in_owner = true

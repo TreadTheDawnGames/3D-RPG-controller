@@ -10,6 +10,7 @@ func _set_name() -> void:
 func _enter() -> void:
 	super._enter()
 	player.animator.play("Idle")
+	player.reset_flaps()
 	pass
 
 # private virtual, expected to be overridden by the inherited state

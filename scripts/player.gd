@@ -12,6 +12,10 @@ class_name Player
 @export var attack_combo_index : int = 0:
 	set(value):
 		attack_combo_index = wrap(value, 0, MAX_COMBO)
+@export var MAX_FLAPS : int = 10
+var current_flaps : int = 0:
+	set(value):
+		current_flaps = clamp(value, 0, MAX_FLAPS)
 
 #@onready var punch_box_shape: CollisionShape3D = $Punch/PunchBoxd
 @onready var health: HealthComponent = %HealthComponent
@@ -29,6 +33,8 @@ class_name Player
 @onready var parry_frames_debug: Label = %ParryFramesDebug
 @onready var velocity_debug: Label = %VelocityDebug
 @onready var facing_debug: Label = %FacingDebug
+@onready var flap_counter: Label = %FlapCounter
+@onready var state_debug: Label = %StateDebug
 
 
 @export var CLASS_STATE_AIR  : Script
@@ -38,6 +44,7 @@ class_name Player
 @export var CLASS_STATE_ATTACK_DODGE  : Script
 @export var CLASS_STATE_FALL : Script
 @export var CLASS_STATE_FAINT : Script
+@export var CLASS_STATE_FLAP : Script
 @export var CLASS_STATE_GRAB_IDLE : Script
 @export var CLASS_STATE_GRAB_WALK : Script
 @export var CLASS_STATE_GRAB_DROP : Script
@@ -57,6 +64,7 @@ var state_attack_ground_invincible : StateAbstract
 var state_dodge : StateAbstract
 var state_fall : StateAbstract
 var state_faint : StateAbstract
+var state_flap : StateAbstract
 var state_grab_idle : StateAbstract
 var state_grab_walk : StateAbstract
 var state_grab_drop : StateAbstract
@@ -83,6 +91,7 @@ func _ready():
 	state_dodge = CLASS_STATE_ATTACK_DODGE.new()
 	state_fall = CLASS_STATE_FALL.new()
 	state_faint = CLASS_STATE_FAINT.new()
+	state_flap = CLASS_STATE_FLAP.new()
 	state_grab_idle= CLASS_STATE_GRAB_IDLE.new()
 	state_grab_walk = CLASS_STATE_GRAB_WALK.new()
 	state_grab_drop = CLASS_STATE_GRAB_DROP.new()
@@ -102,6 +111,7 @@ func _ready():
 	state_dodge.create(self, state_machine)
 	state_fall.create(self, state_machine)
 	state_faint.create(self, state_machine)
+	state_flap.create(self, state_machine)
 	state_grab_idle.create(self, state_machine)
 	state_grab_walk.create(self, state_machine)
 	state_grab_drop.create(self, state_machine)
@@ -125,6 +135,14 @@ func _physics_process(delta : float) -> void:
 		camera.reset(model)
 	state_machine.physics_process(delta)
 	var cur_state : StateAbstract = state_machine._current_state
+	velocity_debug.text = "Speed: " + str(velocity.length())
+	facing_debug.text = "Facing: " + str(Utils.get_direction_name(model))
+	flap_counter.text = "Flap Count: " + str(current_flaps) + "/" + str(MAX_FLAPS)
+	state_debug.text = "state: " + current_state().get_name()
+	
+	#TODO: Remove debug controls
+	if Input.is_action_just_pressed("DebugKey"):
+		MAX_FLAPS += 1
 
 func free() -> void:
 	state_air.free()
@@ -173,8 +191,6 @@ func handle_movement(delta : float, multiplier : float = 1.0, transition_to_idle
 			state_machine._current_state.transition_to(state_idle)
 	#move_and_collide(velocity)
 	move_and_slide()
-	velocity_debug.text = "Speed: " + str(velocity.length())
-	facing_debug.text = "Facing: " + str(Utils.get_direction_name(model))
 	
 func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
 	var input_direction : Vector2 = Input.get_vector("Left",  "Right", "Forward", "Backward")
@@ -218,7 +234,17 @@ func _handle_stamina(amount : int):
 
 func _reset_stamina():
 	stamina = 0
+func can_flap() -> bool:
+	return current_flaps < MAX_FLAPS
 
+func reset_flaps():
+	current_flaps = 0
+
+func iterate_flaps():
+	current_flaps += 1
+
+func get_flap_velocity() -> float:
+	return JUMP_VELOCITY * (float(MAX_FLAPS - current_flaps)/float(MAX_FLAPS)) #I could do a curve here, but I'm lazy and don't particularly want to do that so :skull_emoji:
 func handle_damage(area : Area3D):
 	#velocity += (((global_position - area.global_position).normalized() * 200 + (Vector2.UP * 20)) )
 	state_machine._current_state.handle_damaged(area)

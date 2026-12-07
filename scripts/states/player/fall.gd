@@ -18,6 +18,8 @@ func _confirm_transition() -> void:
 func _physics_process(delta : float) -> void:
 	if(Input.is_action_just_pressed("Attack")):
 		transition_to(player.state_attack_air)
+	if Input.is_action_just_pressed("Jump") and player.can_flap():
+		transition_to(player.state_flap)
 
 	if Input.is_action_just_pressed("Dodge"):
 		transition_to(player.state_dodge)
