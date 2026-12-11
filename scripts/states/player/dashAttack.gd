@@ -6,8 +6,9 @@ func _set_name() -> void:
 
 func _enter():
 	super._enter()
-	player.animator.play("DashAttack0")
-	player.increase_attack_combo_index()
+	if player.can_dash():
+		player.animator.play("DashAttack0")
+		player.increase_attack_combo_index()
 
 	#player._handle_stamina(1)
 	

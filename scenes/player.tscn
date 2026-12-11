@@ -925,6 +925,7 @@ script = ExtResource("1_fjrip")
 SPEED = 10.0
 DASH_MULTIPLIER = 125.0
 MAX_FLAPS = 2
+MAX_DASHES = 1
 CLASS_STATE_AIR = ExtResource("2_qfm1y")
 CLASS_STATE_ATTACK_AIR = ExtResource("3_fulsm")
 CLASS_STATE_ATTACK_GROUND = ExtResource("4_4r5pv")

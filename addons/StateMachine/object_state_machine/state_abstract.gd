@@ -83,6 +83,9 @@ func _physics_process(delta : float) -> void:
 func _integrate_forces(state: Object) -> void:
 	pass
 
+func _accept_transition(_from_state : StateAbstract) -> bool:
+	return true
+	
 # publica
 # metodos especiales, para detectar si es un estado o una maquina de estado
 func is_class_state_machine() -> bool:

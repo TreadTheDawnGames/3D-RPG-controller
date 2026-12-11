@@ -16,6 +16,10 @@ class_name Player
 var current_flaps : int = 0:
 	set(value):
 		current_flaps = clamp(value, 0, MAX_FLAPS)
+@export var MAX_DASHES : int = 10
+var current_dashes : int = 0:
+	set(value):
+		current_dashes = clamp(value, 0, MAX_DASHES)
 
 #@onready var punch_box_shape: CollisionShape3D = $Punch/PunchBoxd
 @onready var health: HealthComponent = %HealthComponent
@@ -56,6 +60,7 @@ var current_flaps : int = 0:
 @export var CLASS_STATE_PARRY : Script
 @export var CLASS_STATE_DAMAGED : Script
 
+signal hit_floor()
 
 var state_air : StateAbstract
 var state_attack_air : StateAbstract
@@ -77,6 +82,8 @@ var state_parry : StateAbstract
 var state_damaged : StateAbstract
 
 var state_machine : StateMachine
+
+var _was_on_floor : bool = false
 
 func _ready():
 	state_machine = %StateMachine.get_stage_machine()
@@ -128,6 +135,7 @@ func _ready():
 	stamina_reset.timeout.connect(_reset_stamina)
 	
 	hitbox.Hit.connect(handle_damage)
+	hit_floor.connect(reset_dashes)
 
 func _physics_process(delta : float) -> void:
 	#print("model rotation: ", model.rotation)
@@ -143,6 +151,11 @@ func _physics_process(delta : float) -> void:
 	#TODO: Remove debug controls
 	if Input.is_action_just_pressed("DebugKey"):
 		MAX_FLAPS += 1
+	
+	if is_on_floor() and not _was_on_floor:
+		#just entered the floor
+		hit_floor.emit()
+	_was_on_floor = is_on_floor()
 
 func free() -> void:
 	state_air.free()
@@ -167,6 +180,7 @@ var stamina : int = 0 :
 		stamina_bar.value = stamina
 		pass
 
+#region Movement
 func handle_gravity(delta : float):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -220,6 +234,11 @@ func get_facing() -> Vector3:
 	return return_me
 	#return sign(sprite.scale.x)
 
+static func is_movement_input_active():
+	return Input.get_axis("Forward", "Backward") or Input.get_axis("Left", "Right")
+#endregion
+
+#region Stamina
 func _handle_stamina(amount : int):
 	stamina += amount
 	stamina_reset.start()
@@ -234,6 +253,9 @@ func _handle_stamina(amount : int):
 
 func _reset_stamina():
 	stamina = 0
+#endregion
+
+#region Flap
 func can_flap() -> bool:
 	return current_flaps < MAX_FLAPS
 
@@ -244,7 +266,20 @@ func iterate_flaps():
 	current_flaps += 1
 
 func get_flap_velocity() -> float:
-	return JUMP_VELOCITY * (float(MAX_FLAPS - current_flaps)/float(MAX_FLAPS)) #I could do a curve here, but I'm lazy and don't particularly want to do that so :skull_emoji:
+	return JUMP_VELOCITY * 0.75 #(float(MAX_FLAPS - current_flaps)/float(MAX_FLAPS)) #I could do a curve here, but I'm lazy and don't particularly want to do that so :skull_emoji:
+#endregion
+
+#region Dash
+func can_dash() -> bool:
+	return current_dashes < MAX_DASHES
+
+func reset_dashes():
+	current_dashes = 0
+
+func iterate_dashes():
+	current_dashes += 1
+#endregion
+
 func handle_damage(area : Area3D):
 	#velocity += (((global_position - area.global_position).normalized() * 200 + (Vector2.UP * 20)) )
 	state_machine._current_state.handle_damaged(area)
@@ -263,6 +298,3 @@ func current_state() -> StateAbstract:
 
 func current_state_name() -> String:
 	return state_machine._current_state.get_name()
-
-static func is_movement_input_active():
-	return Input.get_axis("Forward", "Backward") or Input.get_axis("Left", "Right")

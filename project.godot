@@ -139,6 +139,10 @@ DebugKey={
 2d_physics/layer_2="PlayerHealthBoxes"
 2d_physics/layer_3="EnemyHealthBoxes"
 
+[physics]
+
+3d/default_gravity=15.0
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

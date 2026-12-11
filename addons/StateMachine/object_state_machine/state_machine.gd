@@ -79,6 +79,9 @@ func transition_to(state: Object) -> void:
 	if not (state.has_method("is_class_state") and state.is_class_state()):
 		return
 
+	if not state._accept_transition(_current_state):
+		return
+
 	#if state == self._current_state:
 		#return
 
