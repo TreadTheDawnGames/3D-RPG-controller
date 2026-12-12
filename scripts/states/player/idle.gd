@@ -32,9 +32,11 @@ func _physics_process(_delta : float) -> void:
 		else:
 			self.transition_to(self.player.state_walk)
 		return
-
-	if Input.is_action_just_pressed("Jump") and player.is_on_floor():
-		self.transition_to(self.player.state_jump)
+	if Input.is_action_just_pressed("Jump"):
+		if player.can_enter_drag_state():
+			transition_to(player.state_pushable)
+		elif player.is_on_floor():
+			self.transition_to(self.player.state_jump)
 	
 	if Input.is_action_just_pressed("Attack"):
 		transition_to(player.state_attack_ground)

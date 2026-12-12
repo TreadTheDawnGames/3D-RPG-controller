@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cq07uhn265g1t"]
 
+[ext_resource type="PackedScene" uid="uid://c5s8yc4inkc54" path="res://scenes/level objects/pushable.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b1giyvfn7u6gh" path="res://scenes/player.tscn" id="2_yqjtg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uwrxv"]
@@ -67,3 +68,6 @@ shape = SubResource("BoxShape3D_6ko1l")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2/CollisionShape3D" unique_id=1038678854]
 mesh = SubResource("BoxMesh_uwrxv")
 surface_material_override/0 = SubResource("StandardMaterial3D_yqjtg")
+
+[node name="Pushable" parent="." unique_id=140761457 instance=ExtResource("2_lnu2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.321031, -0.6810255, 7.9309235)

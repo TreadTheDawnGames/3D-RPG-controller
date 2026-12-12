@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://cl1m6jaa4b7vg" path="res://scripts/states/player/walk.gd" id="12_ujl30"]
 [ext_resource type="Script" uid="uid://dhgomichmrrw3" path="res://scripts/states/player/block_walk.gd" id="14_a38lo"]
 [ext_resource type="Script" uid="uid://mrv16b735kwh" path="res://scripts/states/player/block.gd" id="15_4ni07"]
+[ext_resource type="Script" uid="uid://ddcu5w7l8ii4" path="res://scripts/states/player/use_pushable.gd" id="15_ujl30"]
 [ext_resource type="Script" uid="uid://cvdgxlg4uftep" path="res://scripts/states/player/parry.gd" id="16_l71n6"]
 [ext_resource type="Script" uid="uid://d17f3vcbi2qfp" path="res://scripts/states/player/damaged.gd" id="17_4ni07"]
 [ext_resource type="Script" uid="uid://tuyijlalb2y2" path="res://scripts/fps_counter.gd" id="19_4r5pv"]
@@ -939,6 +940,7 @@ CLASS_STATE_GRAB_WALK = ExtResource("8_4ni07")
 CLASS_STATE_GRAB_DROP = ExtResource("9_l71n6")
 CLASS_STATE_IDLE = ExtResource("2_fjrip")
 CLASS_STATE_JUMP = ExtResource("11_ke2ow")
+CLASS_STATE_PUSHABLE = ExtResource("15_ujl30")
 CLASS_STATE_WALK = ExtResource("12_ujl30")
 CLASS_STATE_WALK_BLOCK = ExtResource("14_a38lo")
 CLASS_STATE_BLOCK = ExtResource("15_4ni07")
@@ -1018,6 +1020,11 @@ transform = Transform3D(-4.4703484e-08, 0, -1, 0, 1, 0, 1, 0, -4.4703484e-08, 0,
 material_override = SubResource("StandardMaterial3D_7muo2")
 mesh = SubResource("BoxMesh_6ko1l")
 skeleton = NodePath("../..")
+
+[node name="EyesRay" type="RayCast3D" parent="Sprite3D/Eyes" unique_id=1658780583]
+unique_name_in_owner = true
+transform = Transform3D(-0.034758106, 0, 0.9993957, 0, 1, 0, -0.9993957, 0, -0.034758106, -0.09964681, -0.008004278, 0.012160398)
+target_position = Vector3(0, 0, -2.11)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1709164770]
 shape = SubResource("CapsuleShape3D_6ko1l")

@@ -32,6 +32,7 @@ var current_dashes : int = 0:
 @onready var hitbox: HitBoxComponent3D = %HitBoxComponent3D
 @onready var near_area: Area3D = %NearArea
 @onready var camera: FollowCamera = %Camera3D
+@onready var eyes_ray: RayCast3D = %EyesRay
 
 #Debug Labels
 @onready var parry_frames_debug: Label = %ParryFramesDebug
@@ -54,6 +55,7 @@ var current_dashes : int = 0:
 @export var CLASS_STATE_GRAB_DROP : Script
 @export var CLASS_STATE_IDLE : Script
 @export var CLASS_STATE_JUMP : Script
+@export var CLASS_STATE_PUSHABLE : Script
 @export var CLASS_STATE_WALK : Script
 @export var CLASS_STATE_WALK_BLOCK : Script
 @export var CLASS_STATE_BLOCK : Script
@@ -75,6 +77,7 @@ var state_grab_walk : StateAbstract
 var state_grab_drop : StateAbstract
 var state_idle : StateAbstract
 var state_jump : StateAbstract
+var state_pushable : StateAbstract
 var state_walk : StateAbstract
 var state_walk_block : StateAbstract
 var state_block : StateAbstract
@@ -84,6 +87,8 @@ var state_damaged : StateAbstract
 var state_machine : StateMachine
 
 var _was_on_floor : bool = false
+
+var is_facing_locked : bool = false
 
 func _ready():
 	state_machine = %StateMachine.get_stage_machine()
@@ -104,6 +109,7 @@ func _ready():
 	state_grab_drop = CLASS_STATE_GRAB_DROP.new()
 	state_idle=  CLASS_STATE_IDLE.new()
 	state_jump=  CLASS_STATE_JUMP.new()
+	state_pushable = CLASS_STATE_PUSHABLE.new()
 	state_walk = CLASS_STATE_WALK.new()
 	state_walk_block = CLASS_STATE_WALK_BLOCK.new()
 	state_block = CLASS_STATE_BLOCK.new()
@@ -124,6 +130,7 @@ func _ready():
 	state_grab_drop.create(self, state_machine)
 	state_idle.create(self, state_machine)
 	state_jump.create(self, state_machine)
+	state_pushable.create(self, state_machine)
 	state_walk.create(self, state_machine)
 	state_walk_block.create(self, state_machine)
 	state_block.create(self, state_machine)
@@ -156,7 +163,7 @@ func _physics_process(delta : float) -> void:
 		#just entered the floor
 		hit_floor.emit()
 	_was_on_floor = is_on_floor()
-
+	
 func free() -> void:
 	state_air.free()
 	state_attack_air.free()
@@ -168,6 +175,7 @@ func free() -> void:
 	state_grab_drop.free()
 	state_idle.free()
 	state_jump.free()
+	state_pushable.free()
 	state_walk.free()
 	state_walk_block.free()
 	state_block.free()
@@ -213,8 +221,9 @@ func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
 	move_direction = move_direction.normalized()
 	
 	#model.rotation.x = direction.x
-	if abs(move_direction.length()) > 0 and not Input.is_action_pressed("CameraReset"):
-		model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) - 90
+	if not is_facing_locked:
+		if abs(move_direction.length()) > 0 and not Input.is_action_pressed("CameraReset"):
+			model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) - 90
 		#var target_position = move_direction.normalized().rotated(Vector3.UP,deg_to_rad(-90))
 		#var new_transform = model.transform.looking_at(target_position, Vector3.UP)
 		#model.transform  = model.transform.interpolate_with(new_transform, 5 * delta)		#model.look_at(global_position + direction, Vector3.UP);
@@ -224,18 +233,29 @@ func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
 
 	return move_direction / 2.0 if Input.is_action_pressed("CameraReset") else move_direction
 
-func set_facing(direction : float):
-	#sprite.scale.x = sign(direction)
-	pass
-
 func get_facing() -> Vector3:
 	var return_me : Vector3 = model.global_rotation_degrees
 	return_me.y = 0
 	return return_me
 	#return sign(sprite.scale.x)
+	
+func set_facing(facing_radians : float):
+	#var facing_direction : Vector3 = Vector3.FORWARD.rotated(Vector3.UP,facing_radians)
+	#print("facing_direction: ", facing_direction)
+	#facing_direction.y = facing_radians
+	model.global_rotation_degrees.y = facing_radians
+	pass
+
+
+
+func lock_facing_direction(locked : bool):
+	is_facing_locked = locked
+	pass
 
 static func is_movement_input_active():
 	return Input.get_axis("Forward", "Backward") or Input.get_axis("Left", "Right")
+
+
 #endregion
 
 #region Stamina
@@ -280,19 +300,37 @@ func iterate_dashes():
 	current_dashes += 1
 #endregion
 
-func handle_damage(area : Area3D):
-	#velocity += (((global_position - area.global_position).normalized() * 200 + (Vector2.UP * 20)) )
-	state_machine._current_state.handle_damaged(area)
-
-	#transition_to(player.state_damaged)
-	pass
+#region Environment Detection
 
 func get_near_bodies() -> Array[Node3D]:
 	return near_area.get_overlapping_bodies()
 	
 func get_near_areas() -> Array[Area3D]:
 	return near_area.get_overlapping_areas()
+
+func get_looked_at_body() -> Object:
+	return eyes_ray.get_collider()
+
+func can_enter_drag_state() -> bool:
 	
+	print("near bodies: ", get_near_bodies())
+	print("looking at: ", get_looked_at_body())
+	
+	print("looked at is in near bodies: " , get_near_bodies().has(get_looked_at_body()))
+	print("looked at is pushable: ", get_looked_at_body() is Pushable)
+	
+	print("looking at is near AND is pushable: ", get_near_bodies().has(get_looked_at_body()) and get_looked_at_body() is Pushable)
+	
+	return get_near_bodies().has(get_looked_at_body()) and get_looked_at_body() is Pushable
+
+#endregion
+
+func handle_damage(area : Area3D):
+	#velocity += (((global_position - area.global_position).normalized() * 200 + (Vector2.UP * 20)) )
+	state_machine._current_state.handle_damaged(area)
+
+	#transition_to(player.state_damaged)
+	pass
 func current_state() -> StateAbstract:
 	return state_machine._current_state
 

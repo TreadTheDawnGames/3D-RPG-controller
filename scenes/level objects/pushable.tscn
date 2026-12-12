@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c5s8yc4inkc54"]
+
+[ext_resource type="Script" uid="uid://28xv5e4khl4i" path="res://pushable.gd" id="1_jk3qa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h6xhj"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ko1l"]
+size = Vector3(5, 5, 5)
+
+[node name="Pushable" type="CharacterBody3D" unique_id=140761457]
+script = ExtResource("1_jk3qa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=586657991]
+shape = SubResource("BoxShape3D_h6xhj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=322430722]
+mesh = SubResource("BoxMesh_6ko1l")
