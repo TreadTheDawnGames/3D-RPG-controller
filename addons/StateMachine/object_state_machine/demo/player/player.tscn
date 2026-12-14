@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dch34du25f3cl"]
+[gd_scene format=3 uid="uid://dch34du25f3cl"]
 
 [ext_resource type="Script" uid="uid://cy3qbtvjtjyyl" path="res://addons/StateMachine/object_state_machine/demo/player/player.gd" id="1_kwc7e"]
 [ext_resource type="Script" uid="uid://bavsiwgr3bhwf" path="res://addons/StateMachine/object_state_machine/demo/player/state/state_idle.gd" id="2_og5kh"]
@@ -12,7 +12,7 @@
 radius = 17.0
 height = 74.0
 
-[node name="CharacterBody2D" type="CharacterBody2D"]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2072963124]
 script = ExtResource("1_kwc7e")
 CLASS_STATE_IDLE = ExtResource("2_og5kh")
 CLASS_STATE_WALK = ExtResource("3_jxpl0")
@@ -20,17 +20,17 @@ CLASS_STATE_AIR = ExtResource("4_sxttk")
 CLASS_STATE_JUMP = ExtResource("5_ukw1p")
 CLASS_STATE_FALL = ExtResource("6_glbth")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1888268052]
 offset_left = -20.0
 offset_top = -36.0
 offset_right = 20.0
 offset_bottom = 36.0
 color = Color(0.539062, 0.163655, 0.456587, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=340074434]
 shape = SubResource("CapsuleShape2D_0jl5k")
 
-[node name="LabelState" type="Label" parent="."]
+[node name="LabelState" type="Label" parent="." unique_id=1036202586]
 offset_left = -47.0
 offset_top = -63.0
 offset_right = 49.0
@@ -38,12 +38,12 @@ offset_bottom = -37.0
 text = "state"
 horizontal_alignment = 1
 
-[node name="DirectionDebug" type="ColorRect" parent="."]
+[node name="DirectionDebug" type="ColorRect" parent="." unique_id=334268907]
 offset_left = -30.0
 offset_top = -2.0
 offset_right = 30.0
 offset_bottom = 2.0
 color = Color(0.8, 0.180392, 0.956863, 1)
 
-[node name="NodeStateMachine" type="Node" parent="."]
+[node name="NodeStateMachine" type="Node" parent="." unique_id=1922939997]
 script = ExtResource("7_tb00h")
