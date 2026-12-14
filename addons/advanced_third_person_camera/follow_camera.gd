@@ -36,7 +36,16 @@ var _idle_time: float = 0.0
 @export_flags_3d_physics var collision_mask: int = 1
 
 @export_group("Input")
-@export var use_mouse: bool = true
+@export var use_mouse: bool = true :
+	set(value):
+		use_mouse = value
+		invert_y = value
+		if use_mouse:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			
+
 @export_range(0.0001, 0.01, 0.0001) var mouse_sensitivity_y: float = 0.001
 @export_range(0.0001, 0.01, 0.0001) var mouse_sensitivity_x: float = 0.001
 @export var use_gamepad: bool = true

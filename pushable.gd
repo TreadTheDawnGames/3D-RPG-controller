@@ -11,10 +11,10 @@ const JUMP_VELOCITY = 4.5
 
 ## move for time with velocity
 func move_with_velocity(new_velocity : Vector3, time : float):
-	print('velo start')
+	#print('velo start')
 	velocity = new_velocity
 	await get_tree().create_timer(time).timeout
-	print('velo end')
+	#print('velo end')
 	velocity = Vector3.ZERO
 	pass
 

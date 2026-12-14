@@ -46,7 +46,6 @@ func _exit() -> void:
 # _physics_process(delta : float)
 func _physics_process(delta : float) -> void:
 	
-	player.handle_gravity(delta)
 	
 	if Input.is_action_just_pressed("Dodge"):
 		transition_to(player.state_dodge)
@@ -65,6 +64,8 @@ func _physics_process(delta : float) -> void:
 		
 	player.velocity.x = lerp(player.velocity.x, 0.0, 0.5)
 	#player.handle_movement(0.125, false)
+	player.handle_gravity(delta)
+	
 	player.move_and_slide()
 	
 	pass

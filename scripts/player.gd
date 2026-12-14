@@ -32,6 +32,7 @@ var current_dashes : int = 0:
 @onready var hitbox: HitBoxComponent3D = %HitBoxComponent3D
 @onready var near_area: Area3D = %NearArea
 @onready var camera: FollowCamera = %Camera3D
+@onready var eyes_ray_top: RayCast3D = %EyesRay_Top
 @onready var eyes_ray: RayCast3D = %EyesRay
 
 #Debug Labels
@@ -47,6 +48,7 @@ var current_dashes : int = 0:
 @export var CLASS_STATE_ATTACK_GROUND  : Script
 @export var CLASS_STATE_ATTACK_GROUND_INVINCIBLE  : Script
 @export var CLASS_STATE_ATTACK_DODGE  : Script
+@export var CLASS_STATE_DODGE  : Script
 @export var CLASS_STATE_FALL : Script
 @export var CLASS_STATE_FAINT : Script
 @export var CLASS_STATE_FLAP : Script
@@ -55,6 +57,7 @@ var current_dashes : int = 0:
 @export var CLASS_STATE_GRAB_DROP : Script
 @export var CLASS_STATE_IDLE : Script
 @export var CLASS_STATE_JUMP : Script
+@export var CLASS_STATE_LEDGE_GRAB : Script
 @export var CLASS_STATE_PUSHABLE : Script
 @export var CLASS_STATE_WALK : Script
 @export var CLASS_STATE_WALK_BLOCK : Script
@@ -68,6 +71,7 @@ var state_air : StateAbstract
 var state_attack_air : StateAbstract
 var state_attack_ground : StateAbstract
 var state_attack_ground_invincible : StateAbstract
+var state_attack_dodge : StateAbstract
 var state_dodge : StateAbstract
 var state_fall : StateAbstract
 var state_faint : StateAbstract
@@ -77,6 +81,7 @@ var state_grab_walk : StateAbstract
 var state_grab_drop : StateAbstract
 var state_idle : StateAbstract
 var state_jump : StateAbstract
+var state_ledge_grab : StateAbstract
 var state_pushable : StateAbstract
 var state_walk : StateAbstract
 var state_walk_block : StateAbstract
@@ -100,7 +105,8 @@ func _ready():
 	state_attack_air=  CLASS_STATE_ATTACK_AIR.new()
 	state_attack_ground = CLASS_STATE_ATTACK_GROUND.new()
 	state_attack_ground_invincible = CLASS_STATE_ATTACK_GROUND_INVINCIBLE.new()
-	state_dodge = CLASS_STATE_ATTACK_DODGE.new()
+	state_attack_dodge = CLASS_STATE_ATTACK_DODGE.new()
+	state_dodge = CLASS_STATE_DODGE.new()
 	state_fall = CLASS_STATE_FALL.new()
 	state_faint = CLASS_STATE_FAINT.new()
 	state_flap = CLASS_STATE_FLAP.new()
@@ -109,6 +115,7 @@ func _ready():
 	state_grab_drop = CLASS_STATE_GRAB_DROP.new()
 	state_idle=  CLASS_STATE_IDLE.new()
 	state_jump=  CLASS_STATE_JUMP.new()
+	state_ledge_grab =  CLASS_STATE_LEDGE_GRAB.new()
 	state_pushable = CLASS_STATE_PUSHABLE.new()
 	state_walk = CLASS_STATE_WALK.new()
 	state_walk_block = CLASS_STATE_WALK_BLOCK.new()
@@ -121,6 +128,7 @@ func _ready():
 	state_attack_air.create(self, state_machine)
 	state_attack_ground.create(self, state_machine)
 	state_attack_ground_invincible.create(self, state_machine)
+	state_attack_dodge.create(self, state_machine)
 	state_dodge.create(self, state_machine)
 	state_fall.create(self, state_machine)
 	state_faint.create(self, state_machine)
@@ -130,6 +138,7 @@ func _ready():
 	state_grab_drop.create(self, state_machine)
 	state_idle.create(self, state_machine)
 	state_jump.create(self, state_machine)
+	state_ledge_grab.create(self, state_machine)
 	state_pushable.create(self, state_machine)
 	state_walk.create(self, state_machine)
 	state_walk_block.create(self, state_machine)
@@ -148,6 +157,11 @@ func _physics_process(delta : float) -> void:
 	#print("model rotation: ", model.rotation)
 	if Input.is_action_just_pressed("CameraReset"):
 		camera.reset(model)
+	
+	##TODO: Remove debug:
+	if Input.is_action_just_pressed("DebugKey"):
+		camera.use_mouse = !camera.use_mouse
+	
 	state_machine.physics_process(delta)
 	var cur_state : StateAbstract = state_machine._current_state
 	velocity_debug.text = "Speed: " + str(velocity.length())
@@ -168,6 +182,7 @@ func free() -> void:
 	state_air.free()
 	state_attack_air.free()
 	state_attack_ground.free()
+	state_attack_dodge.free()
 	state_dodge.free()
 	state_fall.free()
 	state_grab_idle.free()
@@ -239,11 +254,11 @@ func get_facing() -> Vector3:
 	return return_me
 	#return sign(sprite.scale.x)
 	
-func set_facing(facing_radians : float):
+func set_facing(facing_degrees : float):
 	#var facing_direction : Vector3 = Vector3.FORWARD.rotated(Vector3.UP,facing_radians)
 	#print("facing_direction: ", facing_direction)
 	#facing_direction.y = facing_radians
-	model.global_rotation_degrees.y = facing_radians
+	model.global_rotation_degrees.y = facing_degrees
 	pass
 
 
@@ -312,16 +327,27 @@ func get_looked_at_body() -> Object:
 	return eyes_ray.get_collider()
 
 func can_enter_drag_state() -> bool:
-	
-	print("near bodies: ", get_near_bodies())
-	print("looking at: ", get_looked_at_body())
-	
-	print("looked at is in near bodies: " , get_near_bodies().has(get_looked_at_body()))
-	print("looked at is pushable: ", get_looked_at_body() is Pushable)
-	
-	print("looking at is near AND is pushable: ", get_near_bodies().has(get_looked_at_body()) and get_looked_at_body() is Pushable)
-	
 	return get_near_bodies().has(get_looked_at_body()) and get_looked_at_body() is Pushable
+
+func eyes_see_object() -> bool:
+	return eyes_ray.is_colliding()
+
+func can_grab() -> bool:
+	var eyes : bool = eyes_ray.is_colliding()
+	var top_eyes : bool = not eyes_ray_top.is_colliding()
+	var is_falling : bool = velocity.y <= 0
+	var on_wall : bool = is_on_wall_only()
+	#var in_fall_state : bool = current_state().get_name() == state_ledge_grab.get_name()
+	var able_to_grab : bool = eyes and top_eyes and is_falling and on_wall #and not in_fall_state
+	#print("current state: ", current_state().get_name())
+	#print("eyes: ", eyes)
+	#print("top_eyes: ", top_eyes)
+	#print("is_falling: ", is_falling)
+	#print("on_wall: ", on_wall)
+	#print("in_fall_state: ", in_fall_state)
+	#print("able_to_grab: ", able_to_grab)
+	#print("______________")
+	return able_to_grab
 
 #endregion
 

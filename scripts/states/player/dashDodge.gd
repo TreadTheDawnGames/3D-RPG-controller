@@ -1,6 +1,9 @@
 extends PlayerState
 class_name Dodge_PlayerState
 
+## Whether to dash backwards while idle.
+@export var reverse_dodge : bool = false
+
 # private virtual, expected to be overridden by the inherited state
 func _set_name() -> void:
 	self._state_name = "Dash-Attack"
@@ -18,25 +21,12 @@ func _enter():
 	#player.set_collision_mask_value(2, false)
 	player.animator.play("Dodge")
 	#player._handle_stamina(1)
-	
-	#print("thinging")
-	#var saved_facing : float = player.get_facing()
-	#print("thinging 2")
-	#var dash_direction : float = Input.get_axis("Left", "Right") if Input.get_axis("Left", "Right") != 0 else float(saved_facing)
-	#player.set_facing(dash_direction)
-	#print("thinging 3")
-	#player.sprite.scale.x = )
-	
 	var dash_direction : Vector3 = Vector3.ZERO
 
 	if player.handle_facing(false, 0) == Vector3.ZERO:
-		dash_direction = player.model.global_transform.basis.z.normalized()
+		dash_direction = player.model.global_transform.basis.z.normalized() * (1.0 if reverse_dodge else -1.0)
 	else:
 		dash_direction = player.handle_facing(false, 0)
-	
-	#var facing_dir : Vector3 = -player.model.global_transform.basis.z.normalized()
-	#var move_dir : Vector3 = facing_dir #(player.camera.transform.basis - player.model.global_transform.basis.z)#* Vector3(facing_dir.x, 0, facing_dir.z))
-	#print("global transform basis z: ", move_dir)
 	
 	vel_buffer = dash_direction * player.DASH_MULTIPLIER
 	print("facing", player.get_facing())
@@ -61,9 +51,6 @@ func _enter():
 		transition_to(player.state_idle)
 	
 	pass
-	#player.set_collision_mask_value(2, true)
-
-#func _exit():
 
 # private virtual, intended to implement the logic of the method
 # called from the state machine logic
@@ -72,10 +59,10 @@ func _physics_process(delta : float) -> void:
 	if(Input.is_action_just_pressed("Attack")):
 		transition_to(player.state_attack_ground)
 	vel_buffer.x = vel_buffer.x * 0.75
-	vel_buffer.y = vel_buffer.z * 0.75
-	#print(vel_buffer)
-	player.velocity = vel_buffer
+	vel_buffer.z = vel_buffer.z * 0.75
 	
+	player.velocity = vel_buffer
+	player.handle_gravity(delta)
 	player.move_and_slide()
 	pass
 

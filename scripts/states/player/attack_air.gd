@@ -41,7 +41,6 @@ func _exit() -> void:
 func _physics_process(delta : float) -> void:
 	
 	
-	player.handle_gravity(delta)
 	
 	if(Input.is_action_just_pressed("Attack")):
 		exited = true
@@ -53,6 +52,7 @@ func _physics_process(delta : float) -> void:
 	if player.is_on_floor():
 		transition_to(player.state_idle)
 		return
+	player.handle_gravity(delta)
 
 	#self.player.move_and_slide()
 

@@ -10,13 +10,6 @@ func _enter():
 		player.animator.play("DashAttack0")
 		player.increase_attack_combo_index()
 
-	#player._handle_stamina(1)
-	
-#func _exit():
-
-# private virtual, intended to implement the logic of the method
-# called from the state machine logic
-# _physics_process(delta : float)
 func _physics_process(delta : float) -> void:
 	#if(Input.is_action_just_pressed("Attack")):
 		#transition_to(player.state_attack_ground)

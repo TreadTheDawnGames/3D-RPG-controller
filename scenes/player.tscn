@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://cl1m6jaa4b7vg" path="res://scripts/states/player/walk.gd" id="12_ujl30"]
 [ext_resource type="Script" uid="uid://dhgomichmrrw3" path="res://scripts/states/player/block_walk.gd" id="14_a38lo"]
 [ext_resource type="Script" uid="uid://mrv16b735kwh" path="res://scripts/states/player/block.gd" id="15_4ni07"]
+[ext_resource type="Script" uid="uid://duvx6x2qh3kbk" path="res://scripts/states/player/ledge_grab.gd" id="15_31cv2"]
 [ext_resource type="Script" uid="uid://ddcu5w7l8ii4" path="res://scripts/states/player/use_pushable.gd" id="15_ujl30"]
 [ext_resource type="Script" uid="uid://cvdgxlg4uftep" path="res://scripts/states/player/parry.gd" id="16_l71n6"]
 [ext_resource type="Script" uid="uid://d17f3vcbi2qfp" path="res://scripts/states/player/damaged.gd" id="17_4ni07"]
@@ -932,6 +933,7 @@ CLASS_STATE_ATTACK_AIR = ExtResource("3_fulsm")
 CLASS_STATE_ATTACK_GROUND = ExtResource("4_4r5pv")
 CLASS_STATE_ATTACK_GROUND_INVINCIBLE = ExtResource("5_l71n6")
 CLASS_STATE_ATTACK_DODGE = ExtResource("6_l71n6")
+CLASS_STATE_DODGE = ExtResource("6_l71n6")
 CLASS_STATE_FALL = ExtResource("6_i4ail")
 CLASS_STATE_FAINT = ExtResource("7_fulsm")
 CLASS_STATE_FLAP = ExtResource("9_ke2ow")
@@ -940,6 +942,7 @@ CLASS_STATE_GRAB_WALK = ExtResource("8_4ni07")
 CLASS_STATE_GRAB_DROP = ExtResource("9_l71n6")
 CLASS_STATE_IDLE = ExtResource("2_fjrip")
 CLASS_STATE_JUMP = ExtResource("11_ke2ow")
+CLASS_STATE_LEDGE_GRAB = ExtResource("15_31cv2")
 CLASS_STATE_PUSHABLE = ExtResource("15_ujl30")
 CLASS_STATE_WALK = ExtResource("12_ujl30")
 CLASS_STATE_WALK_BLOCK = ExtResource("14_a38lo")
@@ -1021,10 +1024,15 @@ material_override = SubResource("StandardMaterial3D_7muo2")
 mesh = SubResource("BoxMesh_6ko1l")
 skeleton = NodePath("../..")
 
+[node name="EyesRay_Top" type="RayCast3D" parent="Sprite3D/Eyes" unique_id=1552700358]
+unique_name_in_owner = true
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.1, 0.1, 0.012)
+target_position = Vector3(-1, 0, 0)
+
 [node name="EyesRay" type="RayCast3D" parent="Sprite3D/Eyes" unique_id=1658780583]
 unique_name_in_owner = true
-transform = Transform3D(-0.034758106, 0, 0.9993957, 0, 1, 0, -0.9993957, 0, -0.034758106, -0.09964681, -0.008004278, 0.012160398)
-target_position = Vector3(0, 0, -2.11)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.1, 0, 0.012)
+target_position = Vector3(-1, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1709164770]
 shape = SubResource("CapsuleShape3D_6ko1l")
@@ -1083,16 +1091,17 @@ shape = SubResource("CapsuleShape3D_7muo2")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=224731396 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.8320501, 0.55470043, 0, -0.55470043, 0.8320501, 0, 4.000001, 5.999999)
+transform = Transform3D(1, 0, 0, 0, 0.89442706, 0.4472138, 0, -0.4472138, 0.89442706, 0, 4.000001, 5.999999)
 top_level = true
 script = ExtResource("24_l71n6")
 target = NodePath("..")
+offset = Vector3(0, 1, 0)
 follow_damping = 10.0
 rotation_damping = 20.0
+top_height = 7.0
 top_radius = 2.0
-middle_height = 4.0
 middle_radius = 6.0
-bottom_height = -0.5
+bottom_height = -1.5
 bottom_radius = 0.94
 do_return = false
 use_mouse = false

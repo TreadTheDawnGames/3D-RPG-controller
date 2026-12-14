@@ -35,7 +35,7 @@ func _set_name() -> void:
 
 
 func _physics_process(_delta : float) -> void:
-	if Input.is_action_just_released("Jump"):
+	if Input.is_action_just_released("CameraReset"):
 		print("released")
 		transition_to(player.state_idle)
 	

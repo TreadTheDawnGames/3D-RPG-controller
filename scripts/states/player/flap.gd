@@ -16,7 +16,7 @@ func _enter() -> void:
 	super._enter()
 	player.iterate_flaps()
 	if player.can_flap():
-		player.animator.play("Flap")
+		#player.animator.play("Flap")
 		player.velocity.y += player.get_flap_velocity()
 		print("player velocity: " + str(player.velocity))
 	transition_to(player.state_air)

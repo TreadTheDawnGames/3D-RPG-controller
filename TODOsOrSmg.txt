@@ -1,0 +1,9 @@
+Fix Jump height (jumping while walking is higher than standing jump)
+move along ledge
+face item dragged
+figure out how to set a y facing based on a vector x and z
+animations
+attack states (Make it so you can only attack if you parry??)
+Make AI for AGR
+Ledge climb-up
+make draging orthogonal?

@@ -11,13 +11,12 @@ func _set_name() -> void:
 
 # condiciones de transicion entre estados
 func _confirm_transition() -> void:
-	if self.player.velocity.y > 0:
+	if self.player.velocity.y < 0:
 		self.transition_to(self.player.state_fall)
 		return
 
 # logica
 func _physics_process(delta : float) -> void:
-	print("ticking")
 	if(Input.is_action_just_pressed("Attack")):
 		transition_to(player.state_attack_air)
 	if Input.is_action_just_pressed("Dodge"):
