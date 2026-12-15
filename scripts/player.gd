@@ -163,7 +163,6 @@ func _physics_process(delta : float) -> void:
 		camera.use_mouse = !camera.use_mouse
 	
 	state_machine.physics_process(delta)
-	var cur_state : StateAbstract = state_machine._current_state
 	velocity_debug.text = "Speed: " + str(velocity.length())
 	facing_debug.text = "Facing: " + str(Utils.get_direction_name(model))
 	flap_counter.text = "Flap Count: " + str(current_flaps) + "/" + str(MAX_FLAPS)
@@ -235,16 +234,9 @@ func handle_facing(_flip_sprite : bool, _delta : float) -> Vector3:
 	move_direction.y = 0
 	move_direction = move_direction.normalized()
 	
-	#model.rotation.x = direction.x
 	if not is_facing_locked:
 		if abs(move_direction.length()) > 0 and not Input.is_action_pressed("CameraReset"):
 			model.rotation_degrees.y = camera.rotation_degrees.y - rad_to_deg(input_direction.angle()) - 90
-		#var target_position = move_direction.normalized().rotated(Vector3.UP,deg_to_rad(-90))
-		#var new_transform = model.transform.looking_at(target_position, Vector3.UP)
-		#model.transform  = model.transform.interpolate_with(new_transform, 5 * delta)		#model.look_at(global_position + direction, Vector3.UP);
-
-	#model.rotation.y = direction.z
-		#set_facing(direction)
 
 	return move_direction / 2.0 if Input.is_action_pressed("CameraReset") else move_direction
 
@@ -252,12 +244,8 @@ func get_facing() -> Vector3:
 	var return_me : Vector3 = model.global_rotation_degrees
 	return_me.y = 0
 	return return_me
-	#return sign(sprite.scale.x)
 	
 func set_facing(facing_degrees : float):
-	#var facing_direction : Vector3 = Vector3.FORWARD.rotated(Vector3.UP,facing_radians)
-	#print("facing_direction: ", facing_direction)
-	#facing_direction.y = facing_radians
 	model.global_rotation_degrees.y = facing_degrees
 	pass
 

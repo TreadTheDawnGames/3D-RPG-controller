@@ -7,4 +7,3 @@ attack states (Make it so you can only attack if you parry??)
 Make AI for AGR
 Ledge climb-up
 make draging orthogonal?
-roll/dash/damage out of long fall

@@ -8,7 +8,7 @@ func _enter() -> void:
 
 # se asigna un nombre al estado
 func _set_name() -> void:
-	self._state_name = "Fall"
+	self._state_name = "Fall-Duplicate"
 
 # condiciones de transicion entre estados
 func _confirm_transition() -> void:
